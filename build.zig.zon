@@ -1,0 +1,19 @@
+.{
+    .name = .brdc_bacon,
+    .version = "1.0.0",
+
+    .fingerprint = 0x997cef76d10bbe6e,
+    .minimum_zig_version = "0.15.1",
+    .dependencies = .{
+        .znetw = .{
+            .url = "https://github.com/ZenithMeetsNadir/znetw/archive/refs/tags/v0.2.6.tar.gz",
+            .hash = "znetw-0.2.6-Kri0-vR3AABgmzrUsKaiNGTmLCIS2XFqydKiCe9hBBqk",
+        },
+    },
+
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
