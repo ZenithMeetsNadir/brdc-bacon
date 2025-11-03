@@ -37,9 +37,17 @@ pub fn build(b: *std.Build) void {
     const header = b.addInstallHeaderFile(b.path("c_include/brdc_bacon.h"), "brdc_bacon.h");
     b.getInstallStep().dependOn(&header.step);
 
+    const lib_mod = b.createModule(.{
+        .root_source_file = b.path("src/root.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+
+    lib_mod.addImport("znetw", znetw_dep.module("znetw"));
+
     const lib_static = b.addLibrary(.{
         .name = "brdc_bacon",
-        .root_module = mod,
+        .root_module = lib_mod,
         .linkage = .static,
     });
 
@@ -47,14 +55,14 @@ pub fn build(b: *std.Build) void {
 
     const lib_dynamic = b.addLibrary(.{
         .name = "brdc_bacon",
-        .root_module = mod,
+        .root_module = lib_mod,
         .linkage = .dynamic,
     });
 
     b.installArtifact(lib_dynamic);
 
     const mod_tests = b.addTest(.{
-        .root_module = mod,
+        .root_module = lib_mod,
     });
 
     const run_mod_tests = b.addRunArtifact(mod_tests);
